@@ -5,7 +5,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initStickyNav();
-  initCatalogFilter();
   initSizeChart();
   initFaqAccordion();
 });
@@ -41,37 +40,7 @@ function initStickyNav() {
   });
 }
 
-/* ================= 3. CATALOG CATEGORY FILTER ================= */
-function initCatalogFilter() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const productCards = document.querySelectorAll('.product-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-
-      const cat = btn.getAttribute('data-category');
-
-      productCards.forEach(card => {
-        const cardCat = card.getAttribute('data-category');
-        if (cat === 'all' || cardCat === cat) {
-          card.style.display = 'flex';
-          card.style.opacity = '0';
-          setTimeout(() => { card.style.opacity = '1'; }, 20);
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-}
-
-/* ================= 4. SIZE CHART GUIDE ================= */
+/* ================= 3. SIZE CHART GUIDE ================= */
 function initSizeChart() {
   const sizeTabs = document.querySelectorAll('.size-tab');
   const tableBody = document.getElementById('sizeTableBody');
